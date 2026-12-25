@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Poppins', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --surface-canvas: #FAF9F6;
+    --surface-cream: #FFF9F0;
+    --surface-card: #FFFFFF;
+    --ink-primary: #292524;
+    --ink-muted: #57534E;
+    --accent-lavender: #A78BFA;
+    --accent-lavender-deep: #6D28D9;
+    --accent-peach: #FFCBA4;
+  }
+
+  .dark {
+    --surface-canvas: #141215;
+    --surface-cream: #1B181E;
+    --surface-card: #1F1C22;
+    --ink-primary: #F5F2EB;
+    --ink-muted: #A8A29E;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  html[lang="te"] body {
+    font-family: 'Noto Sans Telugu', 'DM Sans', sans-serif;
+  }
+
+  html[lang="hi"] body {
+    font-family: 'Noto Sans Devanagari', 'DM Sans', sans-serif;
+  }
+
+  html[lang="ta"] body {
+    font-family: 'Noto Sans Tamil', 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.editorial-grid-bg {
+  background-image: radial-gradient(#d6d3d1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .editorial-grid-bg {
+  background-image: radial-gradient(#3f3a46 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
